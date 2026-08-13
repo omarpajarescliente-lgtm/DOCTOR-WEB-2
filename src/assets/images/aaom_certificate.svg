@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850">
+  <defs>
+    <!-- Gold Gradients for AAOM Emblem -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b8860b"/>
+      <stop offset="30%" stop-color="#e6ca65"/>
+      <stop offset="70%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#8b6508"/>
+    </linearGradient>
+    <linearGradient id="goldLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5e5a3"/>
+      <stop offset="100%" stop-color="#c59b27"/>
+    </linearGradient>
+
+    <!-- Paper Grain Effect -->
+    <filter id="paperGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.03 0" in="noise" result="coloredNoise"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+
+    <!-- Classic Blue Guilloche Frame Pattern -->
+    <pattern id="guillochePattern" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 0 10 Q 5 0, 10 10 T 20 10" fill="none" stroke="#25527b" stroke-width="0.8" opacity="0.65"/>
+      <path d="M 10 0 Q 20 5, 10 10 T 10 20" fill="none" stroke="#1d4264" stroke-width="0.8" opacity="0.65"/>
+      <circle cx="10" cy="10" r="3" fill="none" stroke="#3b6e9c" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- 1. Authentic Cream Parchment Background Sheet -->
+  <rect width="1200" height="850" fill="#fbf8f0"/>
+  <rect width="1200" height="850" fill="#f4ece1" opacity="0.30"/>
+
+  <!-- 2. Document Printer Alignment Guidelines / Crop Lines (Matching Scanner Margin Lines) -->
+  <g stroke="#7b90a0" stroke-width="0.75" stroke-dasharray="4 3" opacity="0.75">
+    <line x1="0" y1="42" x2="1200" y2="42"/>
+    <line x1="0" y1="808" x2="1200" y2="808"/>
+    <line x1="80" y1="0" x2="80" y2="850"/>
+    <line x1="1120" y1="0" x2="1120" y2="850"/>
+  </g>
+
+  <!-- 3. Outer Certificate Security Border Frame -->
+  <g transform="translate(80, 42)">
+    <!-- Outer Blue Guilloche Border -->
+    <rect x="0" y="0" width="1040" height="766" fill="none" stroke="#1e466e" stroke-width="32"/>
+    <rect x="0" y="0" width="1040" height="766" fill="url(#guillochePattern)"/>
+    
+    <!-- Outer Gold Hairline -->
+    <rect x="-14" y="-14" width="1068" height="794" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+    <rect x="14" y="14" width="1012" height="738" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+    
+    <!-- Inner Blue Hairlines -->
+    <rect x="22" y="22" width="996" height="722" fill="none" stroke="#1e466e" stroke-width="1.5"/>
+    <rect x="26" y="26" width="988" height="714" fill="none" stroke="#b8860b" stroke-width="0.8"/>
+  </g>
+
+  <!-- 4. Header Section: AAOM Emblem & Official Institution Title -->
+  <g transform="translate(600, 160)" text-anchor="middle">
+    <!-- Caduceus Background Symbol -->
+    <g stroke="url(#goldGrad)" fill="none" opacity="0.85">
+      <line x1="0" y1="-50" x2="0" y2="30" stroke-width="2.5"/>
+      <circle cx="0" cy="-53" r="4.5" fill="url(#goldGrad)"/>
+      <path d="M -15 -35 C -4 -25, 4 -15, 0 -5 C -4 5, 4 15, 0 25" stroke-width="1.8"/>
+      <path d="M 15 -35 C 4 -25, -4 -15, 0 -5 C 4 5, -4 15, 0 25" stroke-width="1.8"/>
+    </g>
+
+    <!-- Stylized Gold AAOM Header Text -->
+    <text x="0" y="-10" font-family="'Times New Roman', Georgia, serif" font-size="76" font-weight="bold" fill="url(#goldGrad)" letter-spacing="6" font-style="italic">AAOM</text>
+    
+    <!-- Subtitle Text -->
+    <text x="0" y="18" font-family="'Times New Roman', Georgia, serif" font-size="15" font-weight="bold" fill="#a37b1f" letter-spacing="3.5">American Association of</text>
+    <text x="0" y="36" font-family="'Times New Roman', Georgia, serif" font-size="15" font-weight="bold" fill="#a37b1f" letter-spacing="3.5">Orthopaedic Medicine</text>
+  </g>
+
+  <!-- 5. Main Certificate Body (Exact Text from IMG_5725.JPG) -->
+  <g text-anchor="middle">
+    <!-- Certification Header Line -->
+    <text x="600" y="295" font-family="'Times New Roman', Georgia, serif" font-size="24" font-weight="bold" fill="#1a1a1a" letter-spacing="5">THIS IS TO CERTIFY THAT</text>
+
+    <!-- Recipient Name -->
+    <text x="600" y="380" font-family="'Times New Roman', Georgia, serif" font-size="50" font-weight="900" fill="#111111" letter-spacing="1">OMAR PAJARES TEQUÉN, MD</text>
+
+    <!-- Course Description -->
+    <text x="600" y="445" font-family="'Times New Roman', Georgia, serif" font-size="17" font-style="italic" font-weight="bold" fill="#333333">has successfully completed the prescribed course of study, written examination and</text>
+    <text x="600" y="472" font-family="'Times New Roman', Georgia, serif" font-size="17" font-style="italic" font-weight="bold" fill="#333333">practical testing for the designation of</text>
+
+    <!-- Designation Title -->
+    <text x="600" y="525" font-family="'Times New Roman', Georgia, serif" font-size="26" font-weight="900" fill="#000000" letter-spacing="2">IROM—C CERTIFIED</text>
+
+    <!-- Sub-Designation & Issuer Body -->
+    <text x="600" y="570" font-family="'Times New Roman', Georgia, serif" font-size="21" font-weight="bold" fill="#1e3a5f">Interventional Regenerative Orthopedic Medicine</text>
+    <text x="600" y="598" font-family="'Times New Roman', Georgia, serif" font-size="16" font-weight="bold" fill="#333333">by the American Academy / Association of Orthopedic Medicine</text>
+  </g>
+
+  <!-- 6. Official Date and Signatures Section (Matching Scanned Document Signatures) -->
+  <!-- Left: Date of Certification -->
+  <g transform="translate(260, 680)" text-anchor="middle">
+    <text x="0" y="-5" font-family="'Times New Roman', Georgia, serif" font-size="15" font-weight="bold" fill="#222222">October 16, 2019</text>
+    <line x1="-75" y1="10" x2="75" y2="10" stroke="#333333" stroke-width="1"/>
+    <text x="0" y="28" font-family="Arial, sans-serif" font-size="12" fill="#555555">Date of Certification</text>
+  </g>
+
+  <!-- Center: AAOM President Signature (Brian J. Shiple, DO) -->
+  <g transform="translate(600, 675)" text-anchor="middle">
+    <path d="M-75 -8 C-55 -25, -35 -5, -15 -15 C5 -25, 25 -5, 45 -12 C60 -18, 75 2, 85 -5" fill="none" stroke="#0a192f" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="-35" y="-18" font-family="'Brush Script MT', 'cursive', serif" font-size="22" fill="#0a192f" opacity="0.95">Brian J. Shiple DO</text>
+    <line x1="-105" y1="15" x2="105" y2="15" stroke="#333333" stroke-width="1"/>
+    <text x="0" y="33" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222">AAOM President</text>
+  </g>
+
+  <!-- Right: Certification Chairman Signature -->
+  <g transform="translate(940, 675)" text-anchor="middle">
+    <path d="M-60 2 C-40 -20, -20 10, 0 -10 C20 -25, 40 5, 65 -8" fill="none" stroke="#0a192f" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="-95" y1="15" x2="95" y2="15" stroke="#333333" stroke-width="1"/>
+    <text x="0" y="33" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222">Certification Chairman</text>
+  </g>
+</svg>
