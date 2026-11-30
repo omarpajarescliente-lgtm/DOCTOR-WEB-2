@@ -8,6 +8,7 @@ import TratamientosView from './components/TratamientosView';
 import ReservarView from './components/ReservarView';
 import ResumenRevisionView from './components/ResumenRevisionView';
 import PrivacidadView from './components/PrivacidadView';
+import LibroReclamacionesView from './components/LibroReclamacionesView';
 import WhatsappFilterModal from './components/WhatsappFilterModal';
 import AiTriageModal from './components/AiTriageModal';
 import { ViewPath } from './types';
@@ -27,7 +28,7 @@ export default function App() {
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname as ViewPath;
-      if (['/', '/el-doctor', '/tratamientos', '/reservar-cita', '/resumen-revision', '/politica-de-privacidad'].includes(path)) {
+      if (['/', '/el-doctor', '/tratamientos', '/reservar-cita', '/resumen-revision', '/politica-de-privacidad', '/libro-de-reclamaciones'].includes(path)) {
         setView(path);
       } else {
         setView('/');
@@ -158,6 +159,8 @@ export default function App() {
         return <ResumenRevisionView onNavigate={handleNavigate} />;
       case '/politica-de-privacidad':
         return <PrivacidadView onNavigate={handleNavigate} />;
+      case '/libro-de-reclamaciones':
+        return <LibroReclamacionesView onNavigate={handleNavigate} />;
       default:
         return (
           <HomeView 
