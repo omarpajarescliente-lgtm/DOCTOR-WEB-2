@@ -117,6 +117,14 @@ export default function Footer({ onNavigate }: FooterProps) {
                   <ShieldCheck className="h-4 w-4 text-[#00c3e6]" />
                   <span>Políticas de Privacidad & Protección de Datos</span>
                 </button>
+
+                <button
+                  onClick={() => handleLinkClick('/libro-de-reclamaciones')}
+                  className="text-xs font-bold text-slate-300 hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+                >
+                  <FileText className="h-4 w-4 text-[#00c3e6]" />
+                  <span>Libro de Reclamaciones</span>
+                </button>
               </div>
 
               <h4 className="font-serif text-lg font-black uppercase text-[#00c3e6] tracking-wider">
@@ -219,5 +227,3 @@ export default function Footer({ onNavigate }: FooterProps) {
     </footer>
   );
 }
-
-
