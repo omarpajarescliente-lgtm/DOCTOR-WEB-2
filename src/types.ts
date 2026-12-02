@@ -38,4 +38,4 @@ export interface EvaluationState {
   telefono: string;
 }
 
-export type ViewPath = '/' | '/el-doctor' | '/tratamientos' | '/reservar-cita' | '/resumen-revision' | '/politica-de-privacidad' | '/libro-de-reclamaciones';
+export type ViewPath = '/' | '/el-doctor' | '/tratamientos' | '/reservar-cita' | '/resumen-revision' | '/politica-de-privacidad' | '/libro-de-reclamaciones' | '/blog' | `/blog/${string}`;

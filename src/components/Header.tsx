@@ -17,6 +17,7 @@ export default function Header({ currentView, onNavigate, onOpenAppointmentModal
     { label: 'HOME', href: '/' as ViewPath },
     { label: 'EL DOCTOR', href: '/el-doctor' as ViewPath },
     { label: 'TRATAMIENTOS', href: '/tratamientos' as ViewPath },
+    { label: 'ARTÍCULOS', href: '/blog' as ViewPath },
     { label: 'CONTACTO', href: '/reservar-cita' as ViewPath },
   ];
 
@@ -39,7 +40,7 @@ export default function Header({ currentView, onNavigate, onOpenAppointmentModal
     <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-md shadow-sm">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         
-        {/* Logo (Piskulich Style typography) */}
+        {/* Logo */}
         <button
           onClick={() => handleLinkClick('/')}
           className="flex items-center gap-2.5 text-left cursor-pointer group"
@@ -147,4 +148,3 @@ export default function Header({ currentView, onNavigate, onOpenAppointmentModal
     </header>
   );
 }
-

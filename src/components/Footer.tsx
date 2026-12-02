@@ -17,7 +17,7 @@ export default function Footer({ onNavigate }: FooterProps) {
       <div className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12 items-start">
           
-          {/* Left Curved Brand Info Card (Exact Dr. Piskulich Floating Style) */}
+          {/* Left Curved Brand Info Card */}
           <div className="lg:col-span-5 bg-[#00385d] text-white p-8 sm:p-10 rounded-tl-3xl rounded-tr-3xl rounded-bl-3xl rounded-br-[70px] shadow-2xl relative border-2 border-cyan-400/30 space-y-7 -mt-16 sm:-mt-24 lg:-mt-28 z-30">
             
             {/* Brand Header */}
@@ -96,11 +96,11 @@ export default function Footer({ onNavigate }: FooterProps) {
 
           </div>
 
-          {/* Right Column (Dr. Piskulich Main Footer Content) */}
+          {/* Right Column */}
           <div className="lg:col-span-7 flex flex-col justify-between space-y-8">
             
             <div className="space-y-4">
-              {/* Dossier PDF / Privacy policy link */}
+              {/* Links: Dossier, Privacidad, Libro Reclamaciones, Artículos */}
               <div className="flex flex-wrap items-center gap-4">
                 <button
                   onClick={() => handleLinkClick('/resumen-revision')}
@@ -124,6 +124,14 @@ export default function Footer({ onNavigate }: FooterProps) {
                 >
                   <FileText className="h-4 w-4 text-[#00c3e6]" />
                   <span>Libro de Reclamaciones</span>
+                </button>
+
+                <button
+                  onClick={() => handleLinkClick('/blog')}
+                  className="text-xs font-bold text-[#00c3e6] hover:underline transition-colors cursor-pointer flex items-center gap-1.5"
+                >
+                  <FileText className="h-4 w-4" />
+                  <span>Artículos del Dr. Pajares</span>
                 </button>
               </div>
 

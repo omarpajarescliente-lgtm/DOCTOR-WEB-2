@@ -9,6 +9,8 @@ import ReservarView from './components/ReservarView';
 import ResumenRevisionView from './components/ResumenRevisionView';
 import PrivacidadView from './components/PrivacidadView';
 import LibroReclamacionesView from './components/LibroReclamacionesView';
+import BlogListView from './components/BlogListView';
+import BlogArticleView from './components/BlogArticleView';
 import WhatsappFilterModal from './components/WhatsappFilterModal';
 import AiTriageModal from './components/AiTriageModal';
 import { ViewPath } from './types';
@@ -20,15 +22,15 @@ export default function App() {
   const [isWhatsappFilterOpen, setIsWhatsappFilterOpen] = useState(false);
   const [pendingWhatsappMessage, setPendingWhatsappMessage] = useState('');
   
-  // AI Triage Modal state
   const [isAiTriageOpen, setIsAiTriageOpen] = useState(false);
   const [aiTriageTopic, setAiTriageTopic] = useState<string | undefined>(undefined);
 
-  // Listen to popstate to support browser back/forward buttons
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname as ViewPath;
-      if (['/', '/el-doctor', '/tratamientos', '/reservar-cita', '/resumen-revision', '/politica-de-privacidad', '/libro-de-reclamaciones'].includes(path)) {
+      if (path === '/blog' || path.startsWith('/blog/')) {
+        setView(path);
+      } else if (['/', '/el-doctor', '/tratamientos', '/reservar-cita', '/resumen-revision', '/politica-de-privacidad', '/libro-de-reclamaciones'].includes(path)) {
         setView(path);
       } else {
         setView('/');
@@ -39,7 +41,6 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Global event listener to intercept general WhatsApp link clicks (triggers popup filter)
   useEffect(() => {
     const handleGlobalClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
@@ -48,7 +49,6 @@ export default function App() {
       if (anchor) {
         const href = anchor.getAttribute('href');
         if (href && (href.startsWith('https://wa.me/') || href.startsWith('https://api.whatsapp.com/send') || href.startsWith('https://wa.link/'))) {
-          // Skip filter modal if explicitly marked or if user is already on the reservation view (/reservar-cita)
           if (
             anchor.getAttribute('data-skip-filter') === 'true' || 
             anchor.dataset.skipFilter === 'true' || 
@@ -56,7 +56,7 @@ export default function App() {
           ) {
             e.preventDefault();
             openWhatsappUrl(href);
-            return; // Open directly via openWhatsappUrl (handles TikTok webviews safely)
+            return;
           }
 
           e.preventDefault();
@@ -86,14 +86,13 @@ export default function App() {
       }
     };
 
-    document.addEventListener('click', handleGlobalClick, true); // use capture to intercept first
+    document.addEventListener('click', handleGlobalClick, true);
     return () => document.removeEventListener('click', handleGlobalClick, true);
   }, []);
 
-  // Update URL path (without page reload) when navigating
   const handleNavigate = (newView: ViewPath) => {
     setView(newView);
-    if (newView !== '/tratamientos') {
+    if (newView !== '/tratamientos' && !newView.startsWith('/blog/')) {
       setSelectedTreatmentId(null);
     }
     window.history.pushState(null, '', newView);
@@ -131,6 +130,12 @@ export default function App() {
   };
 
   const renderView = () => {
+    // Handle blog article routes (/blog/[slug])
+    if (typeof view === 'string' && view.startsWith('/blog/')) {
+      const slug = view.replace('/blog/', '');
+      return <BlogArticleView slug={slug} onNavigate={handleNavigate} onOpenAppointmentModal={handleOpenAppointmentModal} />;
+    }
+
     switch (view) {
       case '/':
         return (
@@ -161,6 +166,14 @@ export default function App() {
         return <PrivacidadView onNavigate={handleNavigate} />;
       case '/libro-de-reclamaciones':
         return <LibroReclamacionesView onNavigate={handleNavigate} />;
+      case '/blog':
+        return (
+          <BlogListView 
+            onNavigate={handleNavigate} 
+            onOpenAppointmentModal={handleOpenAppointmentModal}
+            onOpenAiTriage={handleOpenAiTriage}
+          />
+        );
       default:
         return (
           <HomeView 
@@ -175,7 +188,6 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-800 antialiased selection:bg-[#00c3e6]/20 selection:text-[#00385d]">
-      {/* Navbar Header */}
       <Header 
         currentView={view} 
         onNavigate={handleNavigate} 
@@ -183,15 +195,12 @@ export default function App() {
         onOpenAiTriage={handleOpenAiTriage}
       />
 
-      {/* Main Content Area */}
       <main className="flex-grow">
         {renderView()}
       </main>
 
-      {/* Footer Block */}
       <Footer onNavigate={handleNavigate} />
 
-      {/* Floating Buttons: Floating Clinical Assistant + Floating WhatsApp */}
       <div className="fixed bottom-6 left-6 z-50">
         <button
           onClick={() => handleOpenAiTriage()}
@@ -207,7 +216,6 @@ export default function App() {
         </button>
       </div>
 
-      {/* Persistent Floating WhatsApp Button on all pages */}
       <a
         href={getWhatsappLink("Hola Dr. Omar Pajares, me comunico desde la página web para solicitar información sobre sus consultas médicas.")}
         target="_blank"
@@ -220,20 +228,17 @@ export default function App() {
         </span>
         <MessageCircle className="h-8 w-8 fill-current shrink-0" />
         
-        {/* Tooltip on hover */}
         <span className="absolute right-16 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-[11px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl whitespace-nowrap shadow-xl pointer-events-none">
           ¿Consultas? Escríbenos
         </span>
       </a>
 
-      {/* AI Triage Nurse Modal */}
       <AiTriageModal
         isOpen={isAiTriageOpen}
         onClose={() => setIsAiTriageOpen(false)}
         initialTopic={aiTriageTopic}
       />
 
-      {/* Interactive WhatsApp Qualifier/Filter Modal if needed */}
       <WhatsappFilterModal 
         isOpen={isWhatsappFilterOpen} 
         onClose={() => setIsWhatsappFilterOpen(false)} 
