@@ -42,11 +42,20 @@ export default function BlogListView({ onNavigate, onOpenAppointmentModal, onOpe
         className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:border-[#00c3e6]/40 cursor-pointer"
         onClick={() => handleReadPost(post.slug)}
       >
-        {/* Hero visual con gradiente (placeholder de imagen) */}
+        {/* Hero visual: foto real del artículo o gradiente de respaldo */}
         <div className="relative h-44 sm:h-52 overflow-hidden bg-gradient-to-br from-[#001424] via-[#00385d] to-[#00a8ca]">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <Stethoscope className="h-16 w-16 text-white/25 group-hover:scale-110 transition-transform duration-500" />
-          </div>
+          {post.heroImage ? (
+            <img
+              src={post.heroImage}
+              alt={post.heroImageAlt ?? post.title}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <Stethoscope className="h-16 w-16 text-white/25 group-hover:scale-110 transition-transform duration-500" />
+            </div>
+          )}
           <div className="absolute top-4 left-4">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#00385d] shadow-sm">
               {post.category}
@@ -74,8 +83,12 @@ export default function BlogListView({ onNavigate, onOpenAppointmentModal, onOpe
 
           <div className="mt-auto flex items-center justify-between pt-3 border-t border-slate-100">
             <div className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#00c3e6] text-white border border-white shadow-sm">
-                <Stethoscope className="h-4 w-4" />
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#00c3e6] text-white border border-white shadow-sm">
+                <img
+                  src="/images/blog/autor-dr-omar-pajares.jpg"
+                  alt={`Retrato del ${post.author.name}`}
+                  className="h-full w-full object-cover"
+                />
               </div>
               <div className="leading-tight">
                 <p className="text-[11px] font-black text-slate-800">{post.author.name}</p>
