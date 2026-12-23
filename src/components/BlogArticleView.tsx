@@ -81,6 +81,25 @@ function renderSection(section: BlogSection, index: number) {
           {listItems.map((li, i) => renderBodyLine(li, `li-${i}`))}
         </ul>
       )}
+      {section.image && (
+        <figure className="my-5">
+          <img
+            src={section.image.src}
+            alt={section.image.alt}
+            loading="lazy"
+            className={
+              section.image.portrait
+                ? 'mx-auto max-h-[440px] w-auto rounded-2xl border border-slate-200 shadow-md'
+                : 'w-full rounded-2xl border border-slate-200 shadow-md'
+            }
+          />
+          {section.image.caption && (
+            <figcaption className="mt-2 text-center text-xs text-slate-500">
+              {section.image.caption}
+            </figcaption>
+          )}
+        </figure>
+      )}
     </section>
   );
 }
@@ -90,7 +109,7 @@ function renderSection(section: BlogSection, index: number) {
  */
 function injectSeoMeta(post: BlogPost) {
   const canonical = `https://www.dromarpajares.com/blog/${post.slug}`;
-  const ogImage = `${siteConfig.url}/images/dr_omar_ecografia_real_v2.jpg`;
+  const ogImage = `${siteConfig.url}${post.heroImage ?? '/images/dr_omar_ecografia_real_v2.jpg'}`;
 
   document.title = `${post.shortTitle} | Dr. Omar Pajares`;
 
@@ -127,6 +146,7 @@ function injectSeoMeta(post: BlogPost) {
   setOg('og:locale', 'es_PE');
   setOg('og:site_name', 'Dr. Omar Pajares Tequen');
   setOg('og:image', ogImage);
+  setOg('og:image:alt', post.heroImageAlt ?? post.title);
   setOg('article:published_time', new Date(post.datePublished).toISOString());
   setOg('article:author', post.author.name);
   setOg('article:section', post.category);
@@ -144,6 +164,7 @@ function injectSeoMeta(post: BlogPost) {
   setTw('twitter:title', post.title);
   setTw('twitter:description', post.excerpt);
   setTw('twitter:image', ogImage);
+  setTw('twitter:image:alt', post.heroImageAlt ?? post.title);
 
   const jsonLid = document.createElement('script');
   jsonLid.type = 'application/ld+json';
@@ -153,7 +174,9 @@ function injectSeoMeta(post: BlogPost) {
     '@type': ['MedicalWebPage', 'Article'],
     headline: post.title,
     description: post.excerpt,
-    image: [ogImage],
+    image: [ogImage].concat(
+      post.sections.filter((s) => s.image).map((s) => `${siteConfig.url}${s.image!.src}`)
+    ),
     datePublished: new Date(post.datePublished).toISOString(),
     dateModified: post.dateModified ? new Date(post.dateModified).toISOString() : new Date(post.datePublished).toISOString(),
     inLanguage: 'es-PE',
@@ -320,8 +343,12 @@ export default function BlogArticleView({ slug, onNavigate, onOpenAppointmentMod
           </p>
 
           <div className="flex items-center gap-3 pt-4 border-t border-white/20">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#00c3e6] text-white border-2 border-white shadow-lg">
-              <Stethoscope className="h-6 w-6" />
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#00c3e6] text-white border-2 border-white shadow-lg">
+              <img
+                src="/images/blog/autor-dr-omar-pajares.jpg"
+                alt={`Retrato del ${post.author.name}, médico fisiatra`}
+                className="h-full w-full object-cover"
+              />
             </div>
             <div className="leading-tight">
               <p className="text-sm font-black">{post.author.name}</p>
@@ -330,6 +357,21 @@ export default function BlogArticleView({ slug, onNavigate, onOpenAppointmentMod
           </div>
         </div>
       </header>
+
+      {post.heroImage && (
+        <figure className="mx-auto max-w-4xl px-4 sm:px-6 pt-8">
+          <img
+            src={post.heroImage}
+            alt={post.heroImageAlt ?? post.title}
+            className="aspect-[16/10] w-full rounded-3xl border border-slate-200 object-cover shadow-lg"
+          />
+          {post.heroImageCaption && (
+            <figcaption className="mt-2 text-center text-xs text-slate-500">
+              {post.heroImageCaption}
+            </figcaption>
+          )}
+        </figure>
+      )}
 
       <article className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-2">
         {post.sections.map((section, i) => renderSection(section, i))}
