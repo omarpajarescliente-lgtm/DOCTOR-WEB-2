@@ -4,10 +4,24 @@
  * No se ha modificado el contenido clínico; solo se ha estructurado para web y SEO.
  */
 
+/** Imagen fotográfica real del consultorio para ilustrar el artículo */
+export interface BlogImage {
+  /** Ruta pública de la imagen, bajo /images/blog/ */
+  src: string;
+  /** Texto alt descriptivo (SEO + accesibilidad) */
+  alt: string;
+  /** Pie de foto bajo la imagen */
+  caption?: string;
+  /** Imagen vertical: se muestra a altura fija, centrada */
+  portrait?: boolean;
+}
+
 export interface BlogSection {
   heading: string;
   /** Markdown ligero: **bold**, listas con "- " */
   body: string[];
+  /** Foto real del consultorio asociada a esta sección */
+  image?: BlogImage;
 }
 
 export interface BlogPost {
@@ -26,8 +40,12 @@ export interface BlogPost {
     credentials: string;
     url: string;
   };
-  /** Imagen ilustrativa (emoji placeholder si no hay asset) */
+  /** Imagen principal del artículo (foto real del consultorio, en /images/blog/) */
   heroImage?: string;
+  /** Texto alt de la imagen principal */
+  heroImageAlt?: string;
+  /** Pie de foto de la imagen principal */
+  heroImageCaption?: string;
   /** Secciones del artículo (contenido jerarquizado H2) */
   sections: BlogSection[];
   /** Preguntas frecuentes para FAQ schema (People Also Ask) */
@@ -68,6 +86,9 @@ export const blogPosts: BlogPost[] = [
     ],
     datePublished: DATE_PUBLISHED,
     author: AUTHOR,
+    heroImage: '/images/blog/prp-rodilla-evaluacion-ecografica.jpg',
+    heroImageAlt: 'El Dr. Omar Pajares evalúa la rodilla de una paciente con ecografía musculoesquelética antes de indicar plasma rico en plaquetas',
+    heroImageCaption: 'La evaluación clínica y ecográfica de la rodilla permite identificar el origen real del dolor antes de indicar PRP.',
     sections: [
       {
         heading: 'Introducción',
@@ -90,6 +111,11 @@ export const blogPosts: BlogPost[] = [
           'El PRP se prepara a partir de una muestra de sangre del propio paciente. La sangre se centrifuga para obtener una porción de plasma con una mayor concentración de plaquetas. Al activarse, las plaquetas liberan factores de crecimiento y otras proteínas que envían señales a las células cercanas. Estas señales pueden modificar la respuesta inflamatoria local y participar en procesos como la producción y reorganización del colágeno.',
           '¿Y qué significa eso para alguien con artrosis? El objetivo clínico es aliviar el dolor y recuperar función: volver a caminar hasta el mercado, bajar una escalera o levantarse de la mesa con menos dificultad. No se ha demostrado que el PRP haga crecer de nuevo el cartílago perdido.',
         ],
+        image: {
+          src: '/images/blog/centrifugado-plasma-rico-en-plaquetas.jpg',
+          alt: 'Centrífuga de laboratorio donde se procesa la sangre del paciente para obtener plasma rico en plaquetas',
+          caption: 'La sangre del propio paciente se centrifuga para concentrar las plaquetas y sus factores de crecimiento.',
+        },
       },
       {
         heading: 'Cómo aplicamos el PRP con ecografía en nuestro centro',
@@ -177,6 +203,9 @@ export const blogPosts: BlogPost[] = [
     ],
     datePublished: DATE_PUBLISHED,
     author: AUTHOR,
+    heroImage: '/images/blog/infiltracion-rodilla-prp-ecoguiada.jpg',
+    heroImageAlt: 'Infiltración de rodilla guiada por ecografía: aplicación de plasma rico en plaquetas con control en tiempo real',
+    heroImageCaption: 'La aplicación de PRP en rodilla se realiza bajo guía ecográfica para dirigir el tratamiento a la estructura lesionada.',
     sections: [
       {
         heading: 'Introducción',
@@ -293,6 +322,12 @@ export const blogPosts: BlogPost[] = [
           'La ecografía musculoesquelética nos permite evaluar diferentes estructuras de la rodilla, como los ligamentos, los tendones, la cápsula articular, el derrame articular y determinadas alteraciones periféricas del menisco.',
           'Además, nos permite guiar la aplicación del plasma rico en plaquetas o la proloterapia hacia las estructuras seleccionadas durante la evaluación. La ecografía complementa la evaluación clínica y la resonancia magnética, pero no sustituye a esta última cuando necesitamos estudiar detalladamente una lesión meniscal.',
         ],
+        image: {
+          src: '/images/blog/sala-procedimientos-ecografia.jpg',
+          alt: 'Sala de procedimientos del consultorio con equipo de ecografía musculoesquelética',
+          caption: 'El ecógrafo permite seguir la punta de la aguja en tiempo real durante el procedimiento.',
+          portrait: true,
+        },
       },
     ],
     faqs: [
@@ -344,6 +379,9 @@ export const blogPosts: BlogPost[] = [
     ],
     datePublished: DATE_PUBLISHED,
     author: AUTHOR,
+    heroImage: '/images/blog/modelo-columna-lumbar-hernia-discal.jpg',
+    heroImageAlt: 'El Dr. Omar Pajares explica una hernia discal lumbar con un modelo anatómico de columna vertebral',
+    heroImageCaption: 'El modelo anatómico de columna ayuda a explicar dónde está la hernia y qué estructuras rodean al disco.',
     sections: [
       {
         heading: 'Introducción',
@@ -393,6 +431,11 @@ export const blogPosts: BlogPost[] = [
           '**2. Ligamentos intertransversos** — Estos ligamentos conectan las apófisis transversas de las vértebras y contribuyen al control de los movimientos laterales de la columna. Son estructuras que evaluamos cuando sospechamos que existe un componente ligamentario en el dolor lumbar.',
           '**3. Articulaciones facetarias** — Las articulaciones facetarias se encuentran en la parte posterior de la columna vertebral y participan en la distribución de las cargas y el control del movimiento. Pueden ser responsables de dolor lumbar y, en algunos casos, de dolor referido hacia los glúteos o las extremidades inferiores. Cuando encontramos signos clínicos compatibles con dolor facetario, podemos considerar un tratamiento dirigido a estas articulaciones o a sus estructuras periarticulares.',
         ],
+        image: {
+          src: '/images/blog/campana-flujo-laminar-prp.jpg',
+          alt: 'Preparación del plasma rico en plaquetas en campana de flujo laminar para garantizar la esterilidad',
+          caption: 'El PRP se procesa en campana de flujo laminar para mantener la esterilidad de la muestra.',
+        },
       },
       {
         heading: '¿Es necesario eliminar la hernia discal para que desaparezca el dolor?',
