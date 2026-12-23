@@ -201,16 +201,18 @@ export default function App() {
 
       <Footer onNavigate={handleNavigate} />
 
+      {/* Floating "Asistente Médica" button: compact circular design (same
+          footprint as the WhatsApp button) so it no longer covers the hero
+          info badge, the credibility card or the CTA buttons. The label is
+          shown as a tooltip on hover to keep the entry point discoverable. */}
       <div className="fixed bottom-6 left-6 z-50">
         <button
           onClick={() => handleOpenAiTriage()}
-          aria-label="Consulta y Orientación Médica"
-          className="flex items-center gap-2 rounded-full bg-[#02111c] hover:bg-[#00a8ca] text-[#00c3e6] hover:text-white px-4 py-3 shadow-2xl transition-all duration-300 hover:scale-105 border-2 border-[#00c3e6]/40 cursor-pointer group"
+          aria-label="Asistente Médica: consulta y orientación médica en línea"
+          className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#02111c] hover:bg-[#00a8ca] text-[#00c3e6] hover:text-white shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-[#00c3e6]/40 cursor-pointer focus:outline-none"
         >
-          <div className="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#00c3e6] text-[#02111c]">
-            <Stethoscope className="h-4 w-4" />
-          </div>
-          <span className="text-xs font-black uppercase tracking-wider pr-1">
+          <Stethoscope className="h-6 w-6" />
+          <span className="absolute left-16 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-[11px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl whitespace-nowrap shadow-xl pointer-events-none">
             Asistente Médica
           </span>
         </button>
