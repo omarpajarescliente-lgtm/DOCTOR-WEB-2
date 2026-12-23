@@ -56,24 +56,44 @@ function AnimatedCounter({
   const [hasStarted, setHasStarted] = useState(false);
 
   useEffect(() => {
+    const node = nodeRef.current;
+    if (!node) return;
+
+    // Fallback 1: no IntersectionObserver support -> start immediately
+    if (typeof IntersectionObserver === 'undefined') {
+      setHasStarted(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setHasStarted(true);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1, rootMargin: '0px 0px 120px 0px' }
     );
 
-    if (nodeRef.current) {
-      observer.observe(nodeRef.current);
-    }
+    observer.observe(node);
 
-    return () => observer.disconnect();
+    // Fallback 2: never leave the counter stuck at 0 (static captures,
+    // preview bots, prerender, background tabs, observer quirks)
+    const fallbackTimer = window.setTimeout(() => setHasStarted(true), 2500);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallbackTimer);
+    };
   }, []);
 
   useEffect(() => {
     if (!hasStarted) return;
+
+    // Accessibility: respect reduced motion and show the final value
+    if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCount(end);
+      return;
+    }
 
     let startTime: number | null = null;
     let animationFrame: number;
