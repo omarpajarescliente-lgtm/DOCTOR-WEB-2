@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Stethoscope, ChevronRight, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { ViewPath } from '../types';
 import { blogPosts, getPostBySlug, getRelatedPosts, type BlogPost, type BlogSection } from '../data/blogPosts';
@@ -33,7 +33,7 @@ function renderBodyLine(line: string, key: number) {
   );
 }
 
-function renderInline(text: string): React.ReactNode {
+function renderInline(text: string): ReactNode {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**')) {
@@ -78,7 +78,7 @@ function renderSection(section: BlogSection, index: number) {
       </div>
       {listItems.length > 0 && (
         <ul className="space-y-1.5 pl-5 my-3 list-disc marker:text-[#00c3e6] marker:text-lg">
-          {listItems.map((li, i) => renderBodyLine(li, `li-${i}`))}
+          {listItems.map((li, i) => renderBodyLine(li, i))}
         </ul>
       )}
       {section.image && (
