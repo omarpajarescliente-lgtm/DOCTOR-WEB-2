@@ -17,7 +17,19 @@ import { ViewPath } from './types';
 import { getWhatsappLink, openWhatsappUrl } from './config';
 
 export default function App() {
-  const [view, setView] = useState<ViewPath>('/');
+  // Inicializa la vista desde la URL real: acceso directo a /blog, /blog/<slug>
+  // u otras rutas debe renderizar la vista correspondiente (compartidos de
+  // WhatsApp, crawlers, refresh). Misma validación que handlePopState.
+  const [view, setView] = useState<ViewPath>(() => {
+    const path = window.location.pathname as ViewPath;
+    if (path === '/blog' || path.startsWith('/blog/')) {
+      return path;
+    }
+    if (['/', '/el-doctor', '/tratamientos', '/reservar-cita', '/resumen-revision', '/politica-de-privacidad', '/libro-de-reclamaciones'].includes(path)) {
+      return path;
+    }
+    return '/';
+  });
   const [selectedTreatmentId, setSelectedTreatmentId] = useState<string | null>(null);
   const [isWhatsappFilterOpen, setIsWhatsappFilterOpen] = useState(false);
   const [pendingWhatsappMessage, setPendingWhatsappMessage] = useState('');
